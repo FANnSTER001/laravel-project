@@ -10,11 +10,9 @@ return new class extends Migration
     {
         Schema::create('groups', function (Blueprint $table) {
             $table->id();
-            $table->string('name')->comment('Название группы');
-            $table->integer('course')->nullable()->comment('Курс обучения');
-            $table->string('specialty')->nullable()->comment('Специальность');
-            $table->text('description')->nullable()->comment('Описание группы');
-            $table->boolean('is_active')->default(true)->comment('Статус');
+            $table->string('name', 50)->unique();
+            $table->unsignedSmallInteger('course');
+            $table->string('specialty', 100);
             $table->timestamps();
         });
     }
